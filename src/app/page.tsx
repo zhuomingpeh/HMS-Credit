@@ -25,7 +25,7 @@ export default async function Home() {
           <div className={styles.actions} id="home-primary-actions">
             <ApplyChoice singpassHref={singpassHref} />
           </div>
-          <p className={styles.applicationHint}>Integrated with Singpass</p>
+          <p className={styles.applicationHint}><span>Integrated with</span><Image src="/brand/singpass-logo.png" alt="Singpass" width={1094} height={322} unoptimized /></p>
           <Link href="/loan-calculator" className={styles.calculatorLink}>Estimate your repayments <LineIcon name="arrow" /></Link>
           <a className={styles.heroContact} href="tel:+6563339061"><LineIcon name="phone" /><span>Prefer a conversation? <strong>6333 9061</strong></span></a>
         </div>

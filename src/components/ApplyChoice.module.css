@@ -1,4 +1,5 @@
-.trigger { min-width:192px; min-height:48px; }
+.trigger { min-width:192px; min-height:48px; background:#d93841; }
+.trigger:hover { background:#b0262d; }
 .dialog { margin:auto; width:calc(100% - 32px); max-width:520px; max-height:calc(100dvh - 32px); overflow:auto; padding:52px 32px 32px; border:0; border-radius:16px; background:#fff; color:var(--foreground); }
 .dialog::backdrop { background:#0f223f99; }
 .dialog h2 { font-size:1.55rem; line-height:1.3; margin:0 0 12px; }
