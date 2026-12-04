@@ -1,0 +1,6 @@
+.floating { position:fixed; right:24px; bottom:24px; z-index:30; display:flex; align-items:center; gap:20px; padding:14px 18px; border-radius:12px; background:#fff; box-shadow:0 8px 32px #0f223f26; }
+.floating[hidden] { display:none; }
+.floating>span { font-size:.85rem; font-weight:600; color:var(--brand-heading); }
+.floating :global(.singpass-button) { margin:0; }
+.floating :global(.singpass-button):hover { outline:2px solid #123262; outline-offset:3px; }
+@media(max-width:600px) { .floating { right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); padding:12px; } .floating>span { display:none; } }

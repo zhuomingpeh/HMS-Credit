@@ -6,24 +6,31 @@ import { LoanCards } from "@/components/LoanCards";
 import { VisitOffice } from "@/components/VisitOffice";
 import { SingpassButton } from "@/components/SingpassButton";
 import { LineIcon } from "@/components/LineIcon";
+import { FloatingSingpass } from "@/components/FloatingSingpass";
+import { headers } from "next/headers";
+import { singpassAvailable } from "@/lib/singpass/availability";
 import styles from "./home.module.css";
 
 export const metadata = { alternates: { canonical: "/" } };
-export default function Home() {
+export default async function Home() {
+  const available = singpassAvailable((await headers()).get("host") ?? "");
+  const singpassHref = available ? "/api/auth/singpass/start" : "/apply";
   return <main id="main-content">
     <section className={styles.hero} aria-labelledby="home-heading">
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <h1 id="home-heading">Loans in Singapore.<br /><span>Let’s talk<br />it through.</span></h1>
           <p>Understand your options and repayments with HMS Credit, a licensed moneylender at Sim Lim Square. Serving borrowers since 2017.</p>
-          <div className={styles.actions}>
-            <Link href="#apply" className="button">Send an enquiry <LineIcon name="arrow" /></Link>
-            <Link href="/loan-calculator" className="text-link">Estimate repayments <LineIcon name="arrow" /></Link>
+          <div className={styles.actions} id="home-primary-actions">
+            <SingpassButton href={singpassHref} />
+            <Link href="#apply" className="text-link">Enquire manually <LineIcon name="arrow" /></Link>
           </div>
+          <p className={styles.applicationHint}>Prefill with Myinfo, review your details, then submit.</p>
+          <Link href="/loan-calculator" className={styles.calculatorLink}>Estimate your repayments <LineIcon name="arrow" /></Link>
           <a className={styles.heroContact} href="tel:+6563339061"><LineIcon name="phone" /><span>Prefer a conversation? <strong>6333 9061</strong></span></a>
         </div>
         <div className={styles.heroPhoto}>
-          <Image src="/photos/storefront-visit.jpg" alt="HMS Credit’s entrance at #01-08 Sim Lim Square" fill priority sizes="(max-width: 760px) 100vw, 50vw" />
+          <Image src="/photos/storefront-visit.jpg" alt="HMS Credit’s entrance at #01-08 Sim Lim Square" fill preload sizes="(max-width: 760px) calc(100vw - 48px), (min-width: 1280px) 616px, 50vw" />
         </div>
       </div>
     </section>
@@ -50,10 +57,11 @@ export default function Home() {
         <div className={styles.enquiryForm} id="apply">
           <h3>Send an enquiry</h3><p className={styles.formIntro}>Our team will contact you about your request.</p>
           <LeadForm />
-          <div className={styles.singpass}><span>Or prefill an application with Myinfo</span><SingpassButton href="/apply" /></div>
+          <div className={styles.singpass}><span>Prefer to prefill with Myinfo?</span><SingpassButton href={singpassHref} /></div>
         </div>
       </div>
     </section>
     <div className={styles.section}><VisitOffice /></div>
+    <FloatingSingpass href={singpassHref} />
   </main>;
 }
