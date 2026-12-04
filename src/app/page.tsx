@@ -7,6 +7,7 @@ import { VisitOffice } from "@/components/VisitOffice";
 import { SingpassButton } from "@/components/SingpassButton";
 import { LineIcon } from "@/components/LineIcon";
 import { FloatingSingpass } from "@/components/FloatingSingpass";
+import { ApplyChoice } from "@/components/ApplyChoice";
 import { headers } from "next/headers";
 import { singpassAvailable } from "@/lib/singpass/availability";
 import styles from "./home.module.css";
@@ -22,10 +23,9 @@ export default async function Home() {
           <h1 id="home-heading">Loans in Singapore.<br /><span>Let’s talk<br />it through.</span></h1>
           <p>Understand your options and repayments with HMS Credit, a licensed moneylender at Sim Lim Square. Serving borrowers since 2017.</p>
           <div className={styles.actions} id="home-primary-actions">
-            <SingpassButton href={singpassHref} />
-            <Link href="#apply" className="text-link">Enquire manually <LineIcon name="arrow" /></Link>
+            <ApplyChoice singpassHref={singpassHref} />
           </div>
-          <p className={styles.applicationHint}>Prefill with Myinfo, review your details, then submit.</p>
+          <p className={styles.applicationHint}>Integrated with Singpass</p>
           <Link href="/loan-calculator" className={styles.calculatorLink}>Estimate your repayments <LineIcon name="arrow" /></Link>
           <a className={styles.heroContact} href="tel:+6563339061"><LineIcon name="phone" /><span>Prefer a conversation? <strong>6333 9061</strong></span></a>
         </div>
@@ -55,9 +55,9 @@ export default async function Home() {
           <p className={styles.limit}>Sending an enquiry does not guarantee approval. Borrow only what you can afford to repay.</p>
         </div>
         <div className={styles.enquiryForm} id="apply">
+          <div className={styles.singpass}><span>Prefer to prefill with Myinfo?</span><SingpassButton href={singpassHref} /></div>
           <h3>Send an enquiry</h3><p className={styles.formIntro}>Our team will contact you about your request.</p>
           <LeadForm />
-          <div className={styles.singpass}><span>Prefer to prefill with Myinfo?</span><SingpassButton href={singpassHref} /></div>
         </div>
       </div>
     </section>
