@@ -23,4 +23,13 @@ CREATE TABLE IF NOT EXISTS "IntakeMetric" (
 CREATE INDEX IF NOT EXISTS "IntakeMetric_day_environment_idx" ON "IntakeMetric"("day", "environment");
 ALTER TABLE "IntakeMetric" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "IntakeMetric" FROM anon, authenticated;
+-- The deployed website uses hms_app, not the migration owner (postgres).
+-- Keep RLS enabled and authorize only the existing server-side application role.
+GRANT SELECT, INSERT, UPDATE ON TABLE "IntakeMetric" TO hms_app;
+DROP POLICY IF EXISTS hms_server_metrics_select ON "IntakeMetric";
+CREATE POLICY hms_server_metrics_select ON "IntakeMetric" FOR SELECT TO hms_app USING (true);
+DROP POLICY IF EXISTS hms_server_metrics_insert ON "IntakeMetric";
+CREATE POLICY hms_server_metrics_insert ON "IntakeMetric" FOR INSERT TO hms_app WITH CHECK (true);
+DROP POLICY IF EXISTS hms_server_metrics_update ON "IntakeMetric";
+CREATE POLICY hms_server_metrics_update ON "IntakeMetric" FOR UPDATE TO hms_app USING (true) WITH CHECK (true);
 COMMIT;
