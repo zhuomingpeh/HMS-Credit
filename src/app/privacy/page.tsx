@@ -55,6 +55,8 @@ export default function PrivacyPolicyPage() {
         service.
       </p>
 
+      <h2>Private service reporting</h2>
+      <p>We keep daily counts of successful submissions, application errors and notification failures to improve our service. These aggregate counts identify the application method and broad page category, not your name, contact details, identity number, IP address or form contents. We do not use Google Analytics for this reporting. Application records and staff follow-up details remain accessible only to authorised staff.</p>
       <h2>Sharing</h2>
       <p>
         We do not sell your personal information. We may share relevant information with the Ministry of Law and
@@ -82,7 +84,7 @@ export default function PrivacyPolicyPage() {
         call +65 6333 9061.
       </p>
 
-      <p className="legal-disclaimer">Last updated: September 2026.</p>
+      <p className="legal-disclaimer">Last updated: December 2026.</p>
     </main>
   );
 }

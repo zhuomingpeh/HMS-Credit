@@ -8,13 +8,13 @@ export const LOAN_GUIDES: Record<string, LoanGuide> = {
       { question: "Can I enquire online before visiting HMS Credit?", answer: "Yes. Use the short enquiry form on this page, or choose Myinfo on our application page. Our staff will contact you about the next step. Identity verification and completion take place at our Sim Lim Square office." },
       { question: "Does the calculator show an approved loan offer?", answer: "No. It estimates repayments from the values you enter. Eligibility, amount, rate and repayment terms are confirmed through an individual assessment." },
       { question: "What should I prepare for my visit?", answer: "Have your identification, proof of income and information about your current financial commitments ready. Our team will confirm which documents are needed for your circumstances." },
-    ], related: ["foreigner-loan", "education-loan"],
+    ], related: ["business-loan", "education-loan"],
   },
   "foreigner-loan": {
-    heading: "Discussing a loan while working in Singapore",
-    paragraphs: ["When you enquire, tell our team which pass you hold and the expense you need to cover. Your pass validity, employment and income form part of the assessment. Holding a particular pass does not by itself mean a loan will be approved.", "Prepare your identification and pass details, proof of employment and income, and information about your existing repayments. Our team will confirm the documents needed before your visit so you know what to bring."],
+    heading: "How residency and employment affect assessment",
+    paragraphs: ["For foreign applicants, pass type and validity are assessed alongside employment, income and existing repayments. Work Permit, S Pass and Employment Pass are residency and employment details for verification, not automatic qualifying categories. Holding a particular pass does not establish eligibility or approval.", "Prepare your identification and pass details, proof of employment and income, and information about your existing repayments. Our team will confirm the documents needed before your visit so you know what to bring."],
     questions: [
-      { question: "Can Work Permit, S Pass and Employment Pass holders enquire?", answer: "Yes. HMS Credit accepts enquiries from these pass holders. Each application is assessed individually; enquiry submission does not guarantee eligibility or approval." },
+      { question: "Does holding a valid work pass establish eligibility?", answer: "No. A valid pass is only one part of the information reviewed. Employment, income, existing commitments and ability to repay also need to be assessed; submitting documents does not guarantee an offer." },
       { question: "Do I need to visit the office?", answer: "Yes. You can start with an online enquiry, but verification and completion take place at HMS Credit, #01-08 Sim Lim Square." },
       { question: "Can I use the manual form instead of Myinfo?", answer: "Yes. The manual enquiry form is available even if you do not use Myinfo. Our staff will explain the supporting documents needed for assessment." },
     ], related: ["personal-loan", "education-loan"],
@@ -44,6 +44,6 @@ export const LOAN_GUIDES: Record<string, LoanGuide> = {
       { question: "Can I enquire for a part-time course?", answer: "Yes. You can enquire about tuition, certification or upskilling costs, including part-time study. Your circumstances and ability to repay are assessed individually." },
       { question: "What course information should I prepare?", answer: "Have the course details, fee breakdown and payment schedule ready, together with identification and income information. Our staff will confirm the documents needed for assessment." },
       { question: "Does sending an enquiry commit me to a loan?", answer: "No. It asks our team to contact you. Review any offered terms, fees and repayment schedule before deciding whether to sign an agreement." },
-    ], related: ["personal-loan", "foreigner-loan"],
+    ], related: ["personal-loan", "business-loan"],
   },
 };

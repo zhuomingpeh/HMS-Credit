@@ -7,7 +7,7 @@ import type { MyInfoPersonInfo } from "./myinfo";
 
 export const DRAFT_COOKIE = "hms_myinfo_review";
 export const DRAFT_SECONDS = 15 * 60;
-export type DraftData = { personInfo: MyInfoPersonInfo; singpassSub: string; loanAmount?: number; loanType?: string };
+export type DraftData = { personInfo: MyInfoPersonInfo; singpassSub: string; loanAmount?: number; loanType?: string; placement?: string };
 export async function createDraft(data: DraftData) {
   const encrypted = encryptDraft(data);
   const token = randomBytes(32).toString("base64url");

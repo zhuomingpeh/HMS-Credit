@@ -7,11 +7,16 @@ const loans = await load(await readFile('src/lib/loans.ts','utf8'));
 let source=await readFile('src/lib/actions/lead.ts','utf8');
 source=source.replace(/^import .*;\r?\n/gm,'');
 source=`const LOAN_TYPES=${JSON.stringify(loans.LOAN_TYPES)};
-let saved=0,sent=0,dbFailure=false,limitFailure=false,mailFailure=false;
+let saved=0,sent=0,metrics=0,dbFailure=false,limitFailure=false,mailFailure=false;
 const prisma={lead:{create:async ({data})=>{if(dbFailure)throw new Error('secret connection');saved++;return data;}}};
+prisma.$transaction=async(fn)=>fn(prisma);
+const incrementIntakeMetric=async()=>{metrics++;};
+const recordIntakeMetric=async()=>{};
+const intakeEnvironment=()=> 'development';
+const intakePlacement=()=> 'application';
 const allowRequest=async()=>{if(limitFailure)throw new Error('secret counter');return true;};
 const sendNewLeadAdminEmail=async()=>{sent++;if(mailFailure)throw new Error('private email details');};
-export function mode(values={}){saved=0;sent=0;dbFailure=!!values.db;limitFailure=!!values.limit;mailFailure=!!values.mail;}
+export function mode(values={}){saved=0;sent=0;metrics=0;dbFailure=!!values.db;limitFailure=!!values.limit;mailFailure=!!values.mail;}
 export function counts(){return {saved,sent};}
 `+source;
 const api=await load(source);

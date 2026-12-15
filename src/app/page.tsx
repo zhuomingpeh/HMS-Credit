@@ -15,7 +15,7 @@ import styles from "./home.module.css";
 export const metadata = { alternates: { canonical: "/" } };
 export default async function Home() {
   const available = singpassAvailable((await headers()).get("host") ?? "");
-  const singpassHref = available ? "/api/auth/singpass/start" : "/apply";
+  const singpassHref = available ? "/api/auth/singpass/start?placement=home" : "/apply";
   return <main id="main-content">
     <section className={styles.hero} aria-labelledby="home-heading">
       <div className={styles.heroInner}>
@@ -23,7 +23,7 @@ export default async function Home() {
           <h1 id="home-heading">Loans in Singapore.<br /><span>Let’s talk<br />it through.</span></h1>
           <p>Understand your options and repayments with HMS Credit, a licensed moneylender at Sim Lim Square. Serving borrowers since 2017.</p>
           <div className={styles.actions} id="home-primary-actions">
-            <ApplyChoice singpassHref={singpassHref} />
+            <ApplyChoice singpassHref={available ? singpassHref : undefined} />
           </div>
           <p className={styles.applicationHint}><span>Integrated with</span><Image src="/brand/singpass-logo.png" alt="Singpass" width={1094} height={322} unoptimized /></p>
           <Link href="/loan-calculator" className={styles.calculatorLink}>Estimate your repayments <LineIcon name="arrow" /></Link>
@@ -55,13 +55,13 @@ export default async function Home() {
           <p className={styles.limit}>Sending an enquiry does not guarantee approval. Borrow only what you can afford to repay.</p>
         </div>
         <div className={styles.enquiryForm} id="apply">
-          <div className={styles.singpass}><span>Prefer to prefill with Myinfo?</span><SingpassButton href={singpassHref} /></div>
+          {available && <div className={styles.singpass}><span>Prefer to prefill with Myinfo?</span><SingpassButton href={singpassHref} /></div>}
           <h3>Send an enquiry</h3><p className={styles.formIntro}>Our team will contact you about your request.</p>
-          <LeadForm />
+          <LeadForm placement="home" />
         </div>
       </div>
     </section>
     <div className={styles.section}><VisitOffice /></div>
-    <FloatingSingpass href={singpassHref} />
+    {available && <FloatingSingpass href={singpassHref} />}
   </main>;
 }

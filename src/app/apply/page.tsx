@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LeadForm } from "@/components/LeadForm";
 import { SingpassButton } from "@/components/SingpassButton";
 import { headers } from "next/headers";
+import { parseApplicationContext, buildApplyUrl } from "@/lib/applicationContext";
 import { singpassAvailable } from "@/lib/singpass/availability";
 
 export const metadata: Metadata = {
@@ -14,11 +15,13 @@ export const metadata: Metadata = {
 export default async function ApplyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ singpassError?: string; reviewError?: string; loanAmount?: string }>;
+  searchParams: Promise<{ singpassError?: string; reviewError?: string; loanAmount?: string; loanType?: string; placement?: string }>;
 }) {
-  const { singpassError, reviewError, loanAmount } = await searchParams;
-  const parsedAmount = Number(loanAmount);
-  const initialAmount = Number.isSafeInteger(parsedAmount) && parsedAmount >= 500 && parsedAmount <= 1000000 ? parsedAmount : undefined;
+  const params = await searchParams;
+  const { singpassError, reviewError } = params;
+  const context = parseApplicationContext(params);
+  const initialAmount = context.loanAmount;
+  const singpassHref = buildApplyUrl(context).replace("/apply", "/api/auth/singpass/start");
   const available = singpassAvailable((await headers()).get("host") ?? "");
 
   return (
@@ -34,6 +37,7 @@ export default async function ApplyPage({
         </div>
       )}
 
+      {initialAmount && <p className="subtitle">Requested amount: <strong>S${initialAmount.toLocaleString("en-SG")}</strong>. You can change it before submitting.</p>}
       <div className="calc-layout">
         <div className="card">
           <h2>Apply with Singpass</h2>
@@ -41,12 +45,13 @@ export default async function ApplyPage({
             Singapore Citizens, Permanent Residents and eligible FIN holders can retrieve their details
             with Myinfo, review them, and submit a loan application to HMS Credit.
           </p>
-          {available ? <><SingpassButton href={initialAmount ? `/api/auth/singpass/start?loanAmount=${initialAmount}` : undefined} />{process.env.SINGPASS_ENV !== "production" && <p>Testing environment — use official Singpass test accounts only.</p>}</> : <p>Singpass applications will be available after production approval. Please use the manual form to contact our team.</p>}
+          {available ? <><SingpassButton href={singpassHref} />{process.env.SINGPASS_ENV !== "production" && <p>Testing environment — use official Singpass test accounts only.</p>}</> : <p>Singpass is currently unavailable. Please use the manual form to contact our team.</p>}
         </div>
 
         <div className="card">
-          <h2>Apply Manually</h2>
-          <LeadForm initialAmount={initialAmount} />
+          <h2>Send an enquiry</h2>
+          <p>Enter your contact details and requested amount. Our team will follow up about the assessment.</p>
+          <LeadForm initialAmount={initialAmount} loanType={context.loanType} placement={context.placement} />
         </div>
       </div>
     </main>

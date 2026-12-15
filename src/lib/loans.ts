@@ -27,20 +27,20 @@ export const LOAN_TYPES: LoanType[] = [
     ],
   },
   {
-    slug: "foreigner-loan",
-    name: "Foreigner Loan",
-    tagline: "Financial support while you're working in Singapore",
+    slug: "business-loan",
+    name: "Business Loan",
+    tagline: "Working capital for small business owners",
     description:
-      "Working in Singapore on a Work Permit, S Pass or E Pass? Speak with our team about a loan assessment based on your employment, income and ability to repay.",
+      "Manage cash flow gaps, purchase stock, or take advantage of short-term business opportunities. Our business loans provide sole proprietors and small business owners with access to working capital, based on the business’s ability to repay — with a simpler application process and less paperwork than traditional bank financing.",
     bullets: [
-      "Open to Work Permit, S Pass and E Pass holders",
-      "Simple documentation",
-      "English-speaking staff to walk you through the process",
+      "Short-term working capital",
+      "Suited to sole proprietors and small businesses",
+      "Straightforward, fast-turnaround assessment",
     ],
     eligibility: [
-      "Valid Work Permit, S Pass, or E Pass",
+      "Registered sole proprietorship or business owner",
       "21 years old and above",
-      "Proof of employment in Singapore",
+      "Proof of business income",
     ],
   },
   {
@@ -61,23 +61,6 @@ export const LOAN_TYPES: LoanType[] = [
     ],
   },
   {
-    slug: "business-loan",
-    name: "Business Loan",
-    tagline: "Working capital for small business owners",
-    description:
-      "Manage cash flow gaps, purchase stock, or take advantage of short-term business opportunities. Our business loans provide sole proprietors and small business owners with access to working capital, based on the business’s ability to repay — with a simpler application process and less paperwork than traditional bank financing.",
-    bullets: [
-      "Short-term working capital",
-      "Suited to sole proprietors and small businesses",
-      "Straightforward, fast-turnaround assessment",
-    ],
-    eligibility: [
-      "Registered sole proprietorship or business owner",
-      "21 years old and above",
-      "Proof of business income",
-    ],
-  },
-  {
     slug: "education-loan",
     name: "Education Loan",
     tagline: "Invest in tuition, courses, and upskilling",
@@ -92,6 +75,23 @@ export const LOAN_TYPES: LoanType[] = [
       "Singapore Citizen, PR, or eligible pass holder",
       "21 years old and above",
       "Proof of income or a guarantor",
+    ],
+  },
+  {
+    slug: "foreigner-loan",
+    name: "Foreigner Loan",
+    tagline: "Residency, employment and income assessment",
+    description:
+      "Assessment of a foreign applicant considers residency status, pass validity, employment, income and existing financial commitments. A pass alone does not establish eligibility or guarantee approval.",
+    bullets: [
+      "Individual assessment of repayment capacity",
+      "Document requirements confirmed for each assessment",
+      "Terms explained before any agreement is signed",
+    ],
+    eligibility: [
+      "Identification and valid pass details for verification",
+      "21 years old and above",
+      "Proof of employment in Singapore",
     ],
   },
 ];

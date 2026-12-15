@@ -20,15 +20,16 @@ export function SiteFooter() {
           <div className="site-footer-col">
             <strong>Loans</strong>
             <Link href="/loans/personal-loan">Personal Loan</Link>
-            <Link href="/loans/foreigner-loan">Foreigner Loan</Link>
-            <Link href="/loans/wedding-loan">Wedding Loan</Link>
             <Link href="/loans/business-loan">Business Loan</Link>
+            <Link href="/loans/wedding-loan">Wedding Loan</Link>
             <Link href="/loans/education-loan">Education Loan</Link>
+            <Link href="/loans/foreigner-loan">Foreigner Loan</Link>
           </div>
           <div className="site-footer-col">
             <strong>Company</strong>
             <Link href="/about">About Us</Link>
             <Link href="/faq">FAQ</Link>
+            <Link href="/eligibility">Eligibility &amp; Documents</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/loan-calculator">Loan Calculator</Link>
           </div>

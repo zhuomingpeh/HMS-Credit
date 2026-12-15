@@ -4,8 +4,11 @@ import { mapMyInfoToApplicant } from "@/lib/singpass/myinfo";
 import { LOAN_TYPES } from "@/lib/loans";
 import { AddressEmployment, HdbDetails } from "../apply/review/PropertyDetails";
 import { FinancialHistory } from "../apply/review/FinancialHistory";
+import FollowUpForm from "./FollowUpForm";
+import "./module.css";
 
 type ApplicationRecord = {
+  id: string; firstContactAttemptAt: Date | null; firstContactAt: Date | null; lastSubmittedAt?: Date;
   name: string; loanAmount: number | null; loanType: string | null; createdAt: Date;
   status: string; phone: string | null; email: string | null; residency: string;
   kind: "applicant" | "lead"; isTest?: boolean; personInfo?: Record<string, unknown>;
@@ -29,7 +32,18 @@ export default function ApplicationDetail({ record }: { record: ApplicationRecor
       </div>
       <div className="staff-request-amount"><span>Requested loan amount</span><strong>{amount}</strong><small>Applicant&apos;s request · not an approved amount</small></div>
     </header>
-    {record.isTest && <aside className="staff-staging"><p>This record was submitted using Singpass staging.</p></aside>}
+    {record.isTest && <aside className="staff-staging"><p>This record came from a non-production environment. Do not treat it as a live customer enquiry.</p></aside>}
+    <section className="card" aria-labelledby="follow-up-heading">
+      <h2 id="follow-up-heading">Current request follow-up</h2>
+      <p className="review-caption">Record an attempt when you reach out, and mark contacted only after reaching the applicant. Closing follow-up is not a loan decision. Reopening sets the status to New.</p>
+      <dl className="review-grid staff-detail-grid staff-follow-up-dates">
+        <div><dt>First contact attempt</dt><dd>{record.firstContactAttemptAt ? <time dateTime={record.firstContactAttemptAt.toISOString()}>{submittedDate.format(record.firstContactAttemptAt)}</time> : "Not recorded"}</dd></div>
+        <div><dt>First successful contact</dt><dd>{record.firstContactAt ? <time dateTime={record.firstContactAt.toISOString()}>{submittedDate.format(record.firstContactAt)}</time> : "Not recorded"}</dd></div>
+        {record.lastSubmittedAt && <div><dt>Latest submission</dt><dd><time dateTime={record.lastSubmittedAt.toISOString()}>{submittedDate.format(record.lastSubmittedAt)}</time></dd></div>}
+      </dl>
+      <p className="review-caption">Singapore time. Dates refer to the latest request. A repeat Myinfo submission starts a new follow-up cycle; earlier staff actions remain in the audit log. Missing dates are not inferred from historical activity.</p>
+      <FollowUpForm id={record.id} kind={record.kind} status={record.status} />
+    </section>
     <section className="card" id="contact-details"><h2>Loan and contact details</h2><dl className="review-grid staff-detail-grid">
       <div><dt>Mobile number</dt><dd>{record.phone || "Not provided"}</dd></div>
       <div><dt>Email</dt><dd>{record.email || "Not provided"}</dd></div>

@@ -22,11 +22,11 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
     <h1>Review your application</h1>
     <p className="review-caption">Check your details, then submit. You can edit your marital status, mobile number and email. Other government-verified details are read-only.</p>
     <p className="review-caption">For your privacy, this review expires after 15 minutes.</p>
-    {error && <p role="alert" className="error-banner">Check your loan amount, editable details and consent before submitting.</p>}
+    {error && <p role="alert" className="error-banner">{error === "save" ? "We could not confirm that your application was saved. Please call 6333 9061 before trying again." : "Check your loan amount, editable details and consent before submitting."}</p>}
     <form action={submitReviewedApplication}>
       <section className="card"><h2>Loan and contact details</h2>
         <div className="review-grid">
-          <div><label htmlFor="reviewAmount">Loan amount (S$)</label><input id="reviewAmount" name="loanAmount" type="text" inputMode="numeric" pattern="[0-9]{1,7}" maxLength={7} title="Enter a whole dollar amount from 1 to 1000000" required defaultValue={draft.data.loanAmount} /></div>
+          <div><label htmlFor="reviewAmount">Loan amount (S$)</label><input id="reviewAmount" name="loanAmount" type="text" inputMode="numeric" pattern="[0-9]{3,7}" maxLength={7} title="Enter a whole dollar amount from 500 to 1000000" required defaultValue={draft.data.loanAmount} /></div>
           <div><label htmlFor="contactMobile">Mobile number</label><input id="contactMobile" name="contactMobile" type="tel" autoComplete="tel" required defaultValue={mapped.mobileNumber ?? ""} maxLength={30} /></div>
           <div><label htmlFor="contactEmail">Email</label><input id="contactEmail" name="contactEmail" type="email" autoComplete="email" required defaultValue={mapped.email ?? ""} maxLength={254} /></div>
         </div>
@@ -54,7 +54,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
         </label>
         <SubmitReviewButton />
       </section>
+      <button className="button review-cancel" type="submit" formAction={cancelApplication} formNoValidate>Cancel and delete these details</button>
     </form>
-    <form action={cancelApplication}><button className="button review-cancel" type="submit">Cancel and delete these details</button></form>
   </main>;
 }

@@ -18,10 +18,12 @@ const FAQS = [
   {
     q: "What documents do I need to apply?",
     a: "Typically your NRIC or pass, proof of income (payslips, CPF contribution history, or Notice of Assessment), and proof of residence. Our staff will let you know exactly what's needed once we review your application.",
+    eligibilityLink: "See the assessment document checklist",
   },
   {
     q: "How much can I borrow?",
     a: "The amount you qualify for depends on your income and residency status, subject to the Ministry of Law's lending caps. Our calculator estimates repayments only; it does not assess eligibility or the amount you can borrow. Contact our team for an assessment.",
+    eligibilityLink: "Understand how eligibility is assessed",
   },
   {
     q: "Is my personal information kept confidential?",
@@ -29,7 +31,7 @@ const FAQS = [
   },
   {
     q: "How long does approval take?",
-    a: "Once you submit your application with accurate details, our team will be in touch promptly. Final approval and disbursement happen after you visit our office to complete the necessary paperwork.",
+    a: "Timing depends on the review of your details and supporting documents. An enquiry or office visit does not guarantee approval. Verification and completion take place at our office; any offer depends on the assessment.",
   },
 ];
 
@@ -46,6 +48,7 @@ export default function FaqPage() {
           <details key={item.q} className="faq-item">
             <summary>{item.q}</summary>
             <p>{item.a}</p>
+            {item.eligibilityLink && <p><Link href="/eligibility">{item.eligibilityLink}</Link>.</p>}
           </details>
         ))}
       </div>

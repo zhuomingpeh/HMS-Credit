@@ -22,7 +22,7 @@ export async function sendNewLeadAdminEmail(params: NewLeadEmailParams): Promise
 
   if (!resend) {
     console.error("Staff notification not sent: RESEND_API_KEY is not configured");
-    return;
+    throw new Error("Staff notification unavailable");
   }
 
   const from = process.env.EMAIL_FROM ?? "HMS Credit <noreply@hmsmoney.com>";
@@ -35,7 +35,7 @@ export async function sendNewLeadAdminEmail(params: NewLeadEmailParams): Promise
   });
 
   if (error) {
-    console.error("Failed to send new-lead admin email");
+    throw new Error("Staff notification rejected");
   }
 }
 
@@ -58,7 +58,7 @@ export async function sendNewApplicantAdminEmail(params: NewApplicantEmailParams
 
   if (!resend) {
     console.error("Staff notification not sent: RESEND_API_KEY is not configured");
-    return;
+    throw new Error("Staff notification unavailable");
   }
 
   const from = process.env.EMAIL_FROM ?? "HMS Credit <noreply@hmsmoney.com>";
@@ -71,6 +71,6 @@ export async function sendNewApplicantAdminEmail(params: NewApplicantEmailParams
   });
 
   if (error) {
-    console.error("Failed to send new-applicant admin email");
+    throw new Error("Staff notification rejected");
   }
 }

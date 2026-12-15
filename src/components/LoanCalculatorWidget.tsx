@@ -42,7 +42,7 @@ export function LoanCalculatorWidget() {
         <p className="calculator-monthly-caption">Over {tenure} {tenure === 1 ? "month" : "months"} · {rate}% monthly interest</p>
         <div className="calculator-composition" aria-hidden="true"><span style={{width:`${amount / result.totalPayment * 100}%`}} /></div>
         <dl className="calculator-breakdown"><div><dt>Loan amount</dt><dd>{money(amount)}</dd></div><div><dt>Total interest</dt><dd>{money(result.totalInterest)}</dd></div><div className="calculator-total"><dt>Total repayment</dt><dd>{money(result.totalPayment)}</dd></div></dl>
-        <Link className="button" href={`/apply?loanAmount=${amount}`}>Enquire about this amount <span aria-hidden="true">→</span></Link>
+        <Link className="button" href={`/apply?loanAmount=${amount}&placement=calculator`}>Enquire about this amount <span aria-hidden="true">→</span></Link>
         <p className="calculator-estimate-note">An estimate, not a loan offer. Fees and late charges are excluded. Actual terms depend on assessment.</p>
       </section>
     </div>

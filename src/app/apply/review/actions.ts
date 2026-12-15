@@ -1,4 +1,5 @@
 "use server";
+import { buildApplyUrl, parseApplicationContext } from "@/lib/applicationContext";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -7,20 +8,23 @@ import { readDraft, DRAFT_COOKIE } from "@/lib/singpass/drafts";
 import { mapMyInfoToApplicant } from "@/lib/singpass/myinfo";
 import { applyUserEdits } from "@/lib/singpass/reviewFields";
 import { createReceipt, RECEIPT_COOKIE } from "@/lib/singpass/receipt";
+import { incrementIntakeMetric, recordIntakeMetric, intakeEnvironment } from "@/lib/intakeMetrics";
 import { sendNewApplicantAdminEmail } from "@/lib/email";
 
-export async function cancelApplication() {
+export async function cancelApplication(form: FormData) {
   const draft = await readDraft();
+  const edited = parseApplicationContext({ loanAmount: form.get("loanAmount") });
+  const context = parseApplicationContext({ ...draft?.data, ...(edited.loanAmount ? { loanAmount: edited.loanAmount } : {}) });
   if (draft) await prisma.myinfoDraft.deleteMany({ where: { tokenHash: draft.tokenHash } });
   (await cookies()).set(DRAFT_COOKIE, "", { path: "/apply", maxAge: 0 });
-  redirect("/apply");
+  redirect(buildApplyUrl(context));
 }
 
 export async function submitReviewedApplication(form: FormData) {
   const draft = await readDraft();
   if (!draft) redirect("/apply?reviewError=session");
   const loanAmount = Number(form.get("loanAmount"));
-  if (form.get("consent") !== "yes" || !Number.isSafeInteger(loanAmount) || loanAmount < 1 || loanAmount > 1000000) {
+  if (form.get("consent") !== "yes" || !Number.isSafeInteger(loanAmount) || loanAmount < 500 || loanAmount > 1000000) {
     redirect("/apply/review?error=details");
   }
   let personInfo;
@@ -38,18 +42,27 @@ export async function submitReviewedApplication(form: FormData) {
     address: json(address), hdbOwnership: json(hdbOwnership), cpfContributions: json(cpfContributions),
     noticeOfAssessments: json(noticeOfAssessments), rawMyInfo: json(personInfo) as Prisma.InputJsonValue,
     loanAmount, loanType: draft.data.loanType, singpassSub: draft.data.singpassSub,
-    sourceEnvironment: process.env.SINGPASS_ENV === "production" ? "production" : "staging" };
+    sourceEnvironment: intakeEnvironment("myinfo"), lastSubmittedAt: new Date(), status: "NEW" as const, firstContactAttemptAt: null, firstContactAt: null };
   const receipt = await createReceipt();
   const applicant = await prisma.$transaction(async (tx) => {
     const claimed = await tx.myinfoDraft.deleteMany({ where: { tokenHash: draft.tokenHash, expiresAt: { gt: new Date() } } });
     if (claimed.count !== 1) return null;
-    return tx.applicant.upsert({ where: { singpassSub: data.singpassSub }, create: data, update: data });
+    // Serialize repeat submissions for the same identity before classifying new/repeat.
+    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${data.singpassSub}, 0))`;
+    const existing = await tx.applicant.findUnique({ where: { singpassSub: data.singpassSub }, select: { id: true } });
+    const saved = await tx.applicant.upsert({ where: { singpassSub: data.singpassSub }, create: data, update: data });
+    await incrementIntakeMetric(tx, { channel: "myinfo", event: existing ? "submitted_repeat" : "submitted_new", placement: draft.data.placement, environment: data.sourceEnvironment });
+    return saved;
+  }).catch(async () => {
+    console.error("Reviewed application could not be saved");
+    await recordIntakeMetric({ channel: "myinfo", event: "save_failed", placement: draft.data.placement });
+    redirect("/apply/review?error=save");
   });
   if (!applicant) redirect("/apply?reviewError=session");
   const jar = await cookies();
   jar.set(DRAFT_COOKIE, "", { path: "/apply", maxAge: 0 });
   jar.set(RECEIPT_COOKIE, receipt, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/apply/success", maxAge: 300 });
   // A notification outage must never turn a committed application into a failed submission.
-  await sendNewApplicantAdminEmail({ name: applicant.name, residentialStatus: applicant.residentialStatus, loanAmount }).catch(() => console.error("Application notification failed"));
+  await sendNewApplicantAdminEmail({ name: applicant.name, residentialStatus: applicant.residentialStatus, loanAmount }).catch(async () => { console.error("Application notification failed"); await recordIntakeMetric({ channel: "myinfo", event: "notification_failed", placement: draft.data.placement }); });
   redirect("/apply/success");
 }

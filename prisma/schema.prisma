@@ -34,6 +34,9 @@ model Lead {
   loanType   String? // slug of the /loans/[slug] page the enquiry came from, if any
   status     LeadStatus @default(NEW)
   createdAt  DateTime   @default(now())
+  sourceEnvironment String @default("legacy")
+  firstContactAttemptAt DateTime?
+  firstContactAt DateTime?
 }
 
 // ---------- Singpass / MyInfo application intake ----------
@@ -138,6 +141,10 @@ model Applicant {
 
   status    ApplicantStatus @default(NEW)
   createdAt DateTime        @default(now())
+  // Contact timestamps below refer to this latest submission cycle, not lifetime history.
+  lastSubmittedAt DateTime @default(now())
+  firstContactAttemptAt DateTime?
+  firstContactAt DateTime?
 }
 
 // One row per Singpass sign-in attempt (PAR → redirect → callback). Mirrors Loanify's
@@ -153,6 +160,7 @@ model SingpassAuthSession {
   loanAmount     Int? // stashed from the pre-auth form so the callback can attach it to the Applicant
   loanType       String?
   createdAt      DateTime  @default(now())
+  placement String @default("application")
   consumedAt     DateTime?
 }
 
@@ -194,4 +202,16 @@ model RateLimit {
   count Int @default(1)
   expiresAt DateTime
   @@index([expiresAt])
+}
+
+// Private daily aggregates. No identities, form values, IPs or raw referrers.
+model IntakeMetric {
+  key String @id
+  day DateTime
+  channel String
+  event String
+  environment String
+  placement String
+  count Int @default(1)
+  @@index([day, environment])
 }

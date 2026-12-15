@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 const base=process.env.TEST_URL || 'http://localhost:3022';
 const sitemap=await (await fetch(base+'/sitemap.xml')).text();
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(urls.length,13);
+assert.equal(urls.length,14);
 const findings=[];
 for(const canonical of urls){
  const path=new URL(canonical).pathname;
@@ -29,4 +29,4 @@ assert.ok(robots.includes('Allow: /'));
 assert.equal((await fetch(base+'/loans/not-a-real-product')).status,404);
 assert.equal((await fetch(base+'/llms.txt')).status,200);
 console.log(JSON.stringify(findings));
-console.log('PASS: 13 public sitemap URLs; unique route canonicals; titles/descriptions/H1; parseable structured data; private crawler exclusions; true 404; public AI reference file.');
+console.log('PASS: 14 public sitemap URLs; unique route canonicals; titles/descriptions/H1; parseable structured data; private crawler exclusions; true 404; public AI reference file.');

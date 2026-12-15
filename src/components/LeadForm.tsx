@@ -15,7 +15,7 @@ function SubmitButton() {
 
 const initialState: LeadFormState = { ok: false };
 
-export function LeadForm({ loanType, initialAmount }: { loanType?: string; initialAmount?: number }) {
+export function LeadForm({ loanType, initialAmount, placement = "application" }: { loanType?: string; initialAmount?: number; placement?: "home" | "calculator" | "application" | "loan-page" }) {
   const [state, action] = useActionState<LeadFormState, FormData>(submitLead, initialState);
 
   if (state.ok) {
@@ -30,6 +30,7 @@ export function LeadForm({ loanType, initialAmount }: { loanType?: string; initi
 
   return (
     <form action={action}>
+      <input type="hidden" name="placement" value={placement} />
       <p className="form-requirements">All fields are required.</p>
       <div className="staff-sr-only" aria-hidden="true"><label>Leave this blank<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       {state.error && <div className="error-banner" role="alert">{state.error}</div>}

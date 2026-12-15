@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-12-15",
+  "source": "Google Search Console Web performance, domain hmsmoney.com",
+  "dataThrough": "2026-12-13",
+  "window": "last 28 days versus previous 28 days",
+  "current": {
+    "clicks": 45,
+    "impressions": 3870,
+    "ctrPercent": 1.2,
+    "averagePosition": 27.6,
+    "mobileClicks": 38,
+    "singaporeClicks": 39
+  },
+  "previous": {
+    "clicks": 59,
+    "impressions": 2800,
+    "ctrPercent": 2.1,
+    "averagePosition": 51.2
+  },
+  "observations": {
+    "brandHmsCreditClicks": [
+      18,
+      29
+    ],
+    "calculatorClicks": [
+      7,
+      0
+    ],
+    "weddingPageImpressions": 1245,
+    "foreignerPageImpressions": 1137,
+    "weddingPageClicks": 0,
+    "foreignerPageClicks": 0
+  },
+  "priorities": [
+    "personal",
+    "business",
+    "wedding",
+    "education",
+    "foreigner"
+  ],
+  "paidSearch": "excluded",
+  "googleBusinessProfile": "not owned by user; changes blocked on current owner",
+  "measurementLimit": "Search clicks are not unique visitors or leads. New submission event counts begin at deployment; older activity cannot be reconstructed."
+}

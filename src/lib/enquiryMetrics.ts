@@ -7,7 +7,7 @@ export async function enquiryMetrics(now = new Date()) {
   return Promise.all(windows.map(async window => {
     const createdAt = window.days === null ? undefined : { gte: new Date(now.getTime() - window.days * 86400000), lte: now };
     const [manual, myinfo] = await Promise.all([
-      prisma.lead.count({ where: { createdAt } }),
+      prisma.lead.count({ where: { createdAt, sourceEnvironment: { in: ["production", "legacy"] } } }),
       prisma.applicant.count({ where: { createdAt, sourceEnvironment: "production" } }),
     ]);
     return { label: window.label, manual, myinfo, total: manual + myinfo };

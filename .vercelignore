@@ -5,3 +5,7 @@ design-assets/
 
 output/
 tmp/
+
+.agents/
+.codex/
+.impeccable/

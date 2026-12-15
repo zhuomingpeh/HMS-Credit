@@ -85,7 +85,7 @@ async function parRequest(
 // required default for any Myinfo app created today, 2026-09-16) — see discovery.ts and
 // config.ts's singpassFapiDiscoveryUrl() for how every endpoint is derived rather than
 // hardcoded.
-export async function startSingpassAuth(prefill?: { loanAmount?: number; loanType?: string }): Promise<{ redirectUrl: string }> {
+export async function startSingpassAuth(prefill?: { loanAmount?: number; loanType?: string; placement?: string }): Promise<{ redirectUrl: string }> {
   // Abandoned authorization material is no longer usable after the session TTL.
   await prisma.singpassAuthSession.deleteMany({
     where: { createdAt: { lt: new Date(Date.now() - SESSION_TTL_MS) } },
@@ -130,6 +130,7 @@ export async function startSingpassAuth(prefill?: { loanAmount?: number; loanTyp
       dpopPublicJwk: dpop.publicJwk,
       loanAmount: prefill?.loanAmount,
       loanType: prefill?.loanType,
+      placement: prefill?.placement ?? "application",
     },
   });
 
@@ -228,7 +229,7 @@ export async function completeSingpassAuth(code: string, state: string): Promise
     }
 
     const reviewToken = await createDraft({ personInfo, singpassSub,
-      loanAmount: session.loanAmount ?? undefined, loanType: session.loanType ?? undefined });
+      loanAmount: session.loanAmount ?? undefined, loanType: session.loanType ?? undefined, placement: session.placement });
     return { reviewToken };
   } catch (err) {
     await prisma.singpassAuthSession.update({ where: { id: session.id }, data: { consumedAt: new Date() } }).catch(() => {});
